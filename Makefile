@@ -1,10 +1,11 @@
 CC = gcc
-CFLAGS = -lraylib -lGL -lm -lpthread -ldl -lrt -lX11 
+CFLAGS = -fdiagnostics-color=always
+LDLIBS = $(shell pkg-config --cflags --libs sdl2)
 
-rayCast: main.c
-	$(CC) main.c -o $@ $(CFLAGS)
+out: main.c
+	$(CC) $(CFLAGS) main.c -o $@ $(LDLIBS)
 clean:
-	rm rayCast 
+	rm out
 run:
-	$(CC) main.c -o rayCast $(CFLAGS)
-	./rayCast
+	$(CC) $(CFLAGS) main.c -o out $(LDLIBS)
+	./out
